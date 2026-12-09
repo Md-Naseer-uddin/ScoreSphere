@@ -47,6 +47,7 @@ Run from the repo root with Node 24 (`.nvmrc`). Enable pnpm once with `corepack 
 
 | Task | Command |
 |---|---|
+| Start everything (DB, API, web) | `./start.sh` (macOS/Linux) · `start.cmd` (Windows) · `pnpm start:local` |
 | Install | `pnpm install` |
 | Local Postgres | `docker compose -f infra/docker-compose.yml up -d` |
 | Dev (all apps) | `pnpm dev` |

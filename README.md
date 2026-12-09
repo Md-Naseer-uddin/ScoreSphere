@@ -10,13 +10,38 @@ Mobile-first, offline-capable scoring for 12 sports: Cricket, Badminton, Tennis,
 
 ## Development
 
-**Prerequisites:** Node 24 (`nvm use` reads `.nvmrc`), pnpm via corepack, and Docker.
+**Prerequisites:** Node 24 (`nvm use` reads `.nvmrc`), pnpm via corepack, and Docker Desktop.
+
+**One command** starts the database, the API and the web app, on macOS or Windows:
+
+| | |
+|---|---|
+| macOS / Linux | `./start.sh` |
+| Windows | `start.cmd` (or double-click it) |
+| Either | `pnpm start:local` |
+
+It checks each prerequisite and says how to fix anything missing. It also:
+
+- starts Docker Desktop if it is closed;
+- creates `apps/api/.env` with a random `JWT_SECRET` the first time;
+- installs dependencies when the lockfile changes;
+- applies database migrations;
+- waits until both servers answer, then prints their addresses.
+
+Ctrl+C stops everything, including the database container if the script started it. `--help` lists the options:
+
+- `--no-docker` uses your own Postgres;
+- `--skip-install` skips the dependency check;
+- `--keep-db` leaves the database running when you stop.
+
+**By hand**, the same steps:
 
 ```sh
 corepack enable pnpm
 pnpm install
 docker compose -f infra/docker-compose.yml up -d   # Postgres on localhost:55432
-cp apps/api/.env.example apps/api/.env
+cp apps/api/.env.example apps/api/.env              # then set a random JWT_SECRET
+pnpm --filter @scoresphere/api db:migrate           # create or update the tables
 pnpm dev                                           # API on :3300, web app on :5173
 ```
 
